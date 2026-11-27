@@ -37,4 +37,8 @@ public class Professional {
     )
     private Set<ServiceItem> listServiceItems = new HashSet<>();
 
+    public boolean offersService(ServiceItem serviceItem){
+        return listServiceItems.contains(serviceItem);
+    }
+
 }

@@ -1,18 +1,12 @@
-package com.api.schedule_v1.services;
+package com.api.schedule_v1.usecases;
 
 import com.api.schedule_v1.domain.entities.*;
 import com.api.schedule_v1.domain.enums.SchedulingStatus;
 import com.api.schedule_v1.dto.scheduling.SchedulingAvailableDTO;
 import com.api.schedule_v1.dto.scheduling.SchedulingRequestDTO;
-import com.api.schedule_v1.dto.scheduling.SchedulingResponseDTO;
-import com.api.schedule_v1.exception.BadRequestException;
+import com.api.schedule_v1.exception.custom.UnprocessableContentException;
 import com.api.schedule_v1.repository.SchedulingRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cglib.core.Local;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
@@ -40,7 +34,7 @@ public class SchedulingService {
         );
 
         if (!appointmentDateTime.isAfter(LocalDateTime.now())) {
-            throw new BadRequestException(
+            throw new UnprocessableContentException(
                     "Não é possível agendar para uma data ou horário no passado"
             );
         }
@@ -57,7 +51,7 @@ public class SchedulingService {
         boolean isConflict = isAvailable(listAvailability, dto.startTime(), serviceItem.getDurationInMinutes());
 
         if(!isConflict){
-            throw new BadRequestException("Horário Inválido, fora do turno de atendimento");
+            throw new UnprocessableContentException("Horário Inválido, fora do turno de atendimento");
         }
 
         List<SchedulingAvailableDTO> slots = generateSlots(
@@ -72,7 +66,7 @@ public class SchedulingService {
         );
 
         if (!isValidSlot) {
-            throw new BadRequestException(
+            throw new UnprocessableContentException(
                     "Horário inválido ou indisponível"
             );
         }
@@ -101,7 +95,7 @@ public class SchedulingService {
                 professionalAvailabilityService.findByProfessionalIdAndDayOfWeek(professionalId, dayOfWeek);
 
         if(professionalAvailabilityList.isEmpty()){
-            throw new BadRequestException("O Profissional Não atende neste dia");
+            throw new UnprocessableContentException("O Profissional Não atende neste dia");
         }
 
        return generateSlots(professionalAvailabilityList, service.getDurationInMinutes(), listAppointment);

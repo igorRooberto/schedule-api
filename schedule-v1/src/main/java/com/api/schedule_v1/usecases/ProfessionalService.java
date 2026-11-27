@@ -1,7 +1,7 @@
-package com.api.schedule_v1.services;
+package com.api.schedule_v1.usecases;
 
 import com.api.schedule_v1.domain.entities.Professional;
-import com.api.schedule_v1.exception.NotFoundException;
+import com.api.schedule_v1.exception.custom.ResourceNotFoundException;
 import com.api.schedule_v1.repository.ProfessionalRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +16,6 @@ public class ProfessionalService {
 
     public Professional findById(Long id){
          return professionalRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Profissional Não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Profissional Não encontrado"));
     }
 }

@@ -1,4 +1,4 @@
-package com.api.schedule_v1.exception.message;
+package com.api.schedule_v1.exception.response;
 
 import java.time.Instant;
 

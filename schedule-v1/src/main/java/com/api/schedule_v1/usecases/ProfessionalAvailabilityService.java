@@ -1,4 +1,4 @@
-package com.api.schedule_v1.services;
+package com.api.schedule_v1.usecases;
 
 import com.api.schedule_v1.domain.entities.ProfessionalAvailability;
 import com.api.schedule_v1.repository.ProfessionalAvailabilityRepository;

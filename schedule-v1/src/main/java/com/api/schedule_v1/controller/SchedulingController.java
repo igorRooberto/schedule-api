@@ -2,7 +2,7 @@ package com.api.schedule_v1.controller;
 
 import com.api.schedule_v1.dto.scheduling.SchedulingAvailableDTO;
 import com.api.schedule_v1.dto.scheduling.SchedulingRequestDTO;
-import com.api.schedule_v1.services.SchedulingService;
+import com.api.schedule_v1.usecases.SchedulingService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
