@@ -22,4 +22,4 @@
 * Registro completo de **agendamentos** vinculados a clientes, profissionais e serviços.
 * Tratamento global de exceções e versionamento de banco de dados com **Flyway**.
 
-**Schedule API** é estruturado, confiável e oferece uma base sólida para aplicações modernas de gerenciamento de reservas[cite: 2].
+**Schedule API** é estruturado, confiável e oferece uma base sólida para aplicações modernas de gerenciamento de reservas.
