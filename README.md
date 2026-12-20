@@ -2,10 +2,13 @@
 
 # 📅 Schedule API
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white)
-![Flyway](https://img.shields.io/badge/Flyway-Migrations-CC0200?style=for-the-badge&logo=flyway&logoColor=white)
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-orange" alt="Java 21">
+  <img src="https://img.shields.io/badge/Spring_Boot-4.1.3-brightgreen" alt="Spring Boot 4.1.3">
+  <img src="https://img.shields.io/badge/Maven-Build-blue" alt="Maven">
+  <img src="https://img.shields.io/badge/OpenAPI-3.0-green" alt="OpenAPI">
+  <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-orange" alt="Status" />
+</p>
 
 </div>
 
